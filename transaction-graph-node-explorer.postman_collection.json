@@ -1,0 +1,83 @@
+{
+    "info": {
+        "name": "Transaction Graph Node Explorer",
+        "_postman_id": "c1d71f8a-9e45-45b6-b8cf-1e2e9033b0a4",
+        "description": "Postman collection for the Transaction Graph Node Explorer API.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:8080",
+            "type": "string"
+        },
+        {
+            "key": "nodeId",
+            "value": "123",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "Get Node by ID",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/api/graph/node/{{nodeId}}?maxDepth=1",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "graph",
+                        "node",
+                        "{{nodeId}}"
+                    ],
+                    "query": [
+                        {
+                            "key": "maxDepth",
+                            "value": "1"
+                        }
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Post - Filter children transactions",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"minAmount\": 10.0,\n  \"maxAmount\": 1000.0,\n  \"transactionType\": \"TRANSFER\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/api/graph/node/{{nodeId}}/children-transactions",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "graph",
+                        "node",
+                        "{{nodeId}}",
+                        "children-transactions"
+                    ]
+                }
+            },
+            "response": []
+        }
+    ]
+}
